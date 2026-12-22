@@ -1,28 +1,28 @@
-# HiveMind GGWave
+# hivemind-ggwave documentation
+<!-- agent-hint
+covers: the reading order of the docs and one line for each page
+source: docs/
+generated: no
+verify: diff <(ls docs/*.md | grep -v index.md | xargs -n1 basename | sort) <(grep -o '([a-z0-9-]*\.md)' docs/index.md | tr -d '()' | sort -u)
+see: ../README.md
+-->
 
-Zero-configuration satellite enrollment for HiveMind via data-over-sound. Devices
-pair by playing and listening to GGWave audio tones — an "audio QR code" — so a
-fresh satellite can join a hub without typed credentials or a hub address.
+Pair a satellite with a HiveMind server by sound. The package gives two classes, `GGWaveMaster` and `GGWaveSlave`. It has no command and hivemind-core does not start them: your program does.
 
-- [Pairing protocol](protocol.md)
-- [Master and slave](master_slave.md)
-- [Configuration](configuration.md)
-- [Microphone / audio](microphone.md)
+**Pairing does not finish with hivemind-core 5.4.1a1.** The server side fails to register the client of the satellite ([issue 18](https://github.com/JarbasHiveMind/hivemind-ggwave/issues/18)).
 
-## Where it sits
+## Quickstart
 
-HiveMind GGWave is the enrollment bootstrap for the
-[HiveMind](https://github.com/JarbasHiveMind/HiveMind-core) mesh. It carries only
-the first-contact exchange (password → access key → host); once the satellite has
-credentials and the hub address it connects over the normal encrypted HiveMind
-link and GGWave drops out.
+```bash
+uv venv --python 3.12
+uv pip install --prerelease=allow hivemind-ggwave setuptools
+```
 
-The library ships **primitives** — the pairing opcodes and the `GGWaveMaster` /
-`GGWaveSlave` classes. Deciding when to start, how to present the code, and how to
-persist a registered client is the caller's responsibility (e.g. `hivemind-core`).
+## Pages
 
-## Browser tool
-
-The page at <https://jarbashivemind.github.io/hivemind-ggwave> can emit and decode
-the same tones from any device with a speaker/microphone — useful when the hub has
-no speaker, or to pair from a phone.
+| Page | What you get there |
+| :--- | :--- |
+| [Pair a satellite](pairing.md) | the server side, the satellite side and the browser page |
+| [Protocol](protocol.md) | the three messages |
+| [Security](security.md) | who hears the password, and what the pairing cannot do |
+| [Reference](reference.md) | parameters, configuration keys and bus events |
