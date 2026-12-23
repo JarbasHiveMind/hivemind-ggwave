@@ -1,40 +1,78 @@
 # Changelog
 
-## [V0.0.1a5](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/V0.0.1a5) (2023-09-15)
+## [0.0.7a1](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.7a1) (2026-12-23)
 
-[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/V0.0.1a4...V0.0.1a5)
+[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/0.0.6a1...0.0.7a1)
 
-## [V0.0.1a4](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/V0.0.1a4) (2023-09-15)
+**Merged pull requests:**
 
-[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/V0.0.1a3...V0.0.1a4)
+- fix: keep the pairing password out of errors and debug logs [\#31](https://github.com/JarbasHiveMind/hivemind-ggwave/pull/31) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
-## [V0.0.1a3](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/V0.0.1a3) (2023-09-15)
+## [0.0.6a1](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.6a1) (2026-12-23)
 
-[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/V0.0.1a2...V0.0.1a3)
+[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/0.0.5a2...0.0.6a1)
 
-## [V0.0.1a2](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/V0.0.1a2) (2023-09-15)
+**Closed issues:**
 
-[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/V0.0.1a1...V0.0.1a2)
+- The pairing password is sent to a public web service when ggwave-cli is missing [\#20](https://github.com/JarbasHiveMind/hivemind-ggwave/issues/20)
 
-## [V0.0.1a1](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/V0.0.1a1) (2023-09-15)
+**Merged pull requests:**
 
-[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/V0.0.0a0...V0.0.1a1)
+- fix: use the web service only when the user sets remote [\#29](https://github.com/JarbasHiveMind/hivemind-ggwave/pull/29) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
-## [V0.0.0a0](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/V0.0.0a0) (2023-09-15)
+## [0.0.5a2](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.5a2) (2026-12-23)
 
-[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/V0.0.0a4...V0.0.0a0)
+[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/0.0.5a1...0.0.5a2)
 
-## [V0.0.0a4](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/V0.0.0a4) (2023-09-15)
+**Merged pull requests:**
 
-[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/V0.0.0a3...V0.0.0a4)
+- docs: give the script that runs the pairing on the server [\#27](https://github.com/JarbasHiveMind/hivemind-ggwave/pull/27) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
 
-## [V0.0.0a3](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/V0.0.0a3) (2023-09-15)
+## [0.0.5a1](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.5a1) (2026-12-23)
 
-[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/V0.0.0a2...V0.0.0a3)
+[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/0.0.4a1...0.0.5a1)
 
-## [V0.0.0a2](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/V0.0.0a2) (2023-09-15)
+**Closed issues:**
 
-[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/8f4d9e4d03de58e502ae3c94c4def9514a5ec5af...V0.0.0a2)
+- Pairing fails: add\_client passes crypto\_key, which hivemind-core does not accept [\#18](https://github.com/JarbasHiveMind/hivemind-ggwave/issues/18)
+
+**Merged pull requests:**
+
+- fix: the pairing master registers the satellite [\#24](https://github.com/JarbasHiveMind/hivemind-ggwave/pull/24) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.4a1](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.4a1) (2026-12-23)
+
+[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/0.0.3a3...0.0.4a1)
+
+**Merged pull requests:**
+
+- fix: pairing works when no shared identity exists [\#23](https://github.com/JarbasHiveMind/hivemind-ggwave/pull/23) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
+## [0.0.3a3](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.3a3) (2026-09-07)
+
+[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/0.0.3a2...0.0.3a3)
+
+**Merged pull requests:**
+
+- docs: correct configuration.md to match actual config keys [\#15](https://github.com/JarbasHiveMind/hivemind-ggwave/pull/15) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.0.3a2](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.3a2) (2026-08-15)
+
+[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/0.0.3a1...0.0.3a2)
+
+**Merged pull requests:**
+
+- docs: add AGENTS.md with per-repo agent conventions [\#13](https://github.com/JarbasHiveMind/hivemind-ggwave/pull/13) ([JarbasAl](https://github.com/JarbasAl))
+
+## [0.0.3a1](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.3a1) (2026-06-20)
+
+[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/V0.0.1...0.0.3a1)
+
+**Merged pull requests:**
+
+- build: modernize packaging \(pyproject\) + CI \(gh-automations\) [\#11](https://github.com/JarbasHiveMind/hivemind-ggwave/pull/11) ([JarbasAl](https://github.com/JarbasAl))
+- docs: zero-to-hero README and docs/ [\#9](https://github.com/JarbasHiveMind/hivemind-ggwave/pull/9) ([JarbasAl](https://github.com/JarbasAl))
+- Configure Renovate [\#1](https://github.com/JarbasHiveMind/hivemind-ggwave/pull/1) ([renovate[bot]](https://github.com/apps/renovate))
 
 
 
