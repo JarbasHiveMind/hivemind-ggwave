@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.7a1](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.7a1) (2026-12-23)
+
+[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/0.0.6a1...0.0.7a1)
+
+**Merged pull requests:**
+
+- fix: keep the pairing password out of errors and debug logs [\#31](https://github.com/JarbasHiveMind/hivemind-ggwave/pull/31) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.6a1](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.6a1) (2026-12-23)
 
 [Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/0.0.5a2...0.0.6a1)
