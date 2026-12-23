@@ -1,13 +1,13 @@
 # Reference
 <!-- agent-hint
-covers: each parameter, configuration key, bus event and error
+covers: the parameters of GGWaveMaster and GGWaveSlave, each configuration key, bus event and error
 source: hivemind_ggwave/__init__.py
 generated: no
 verify: for e in $(grep -oE 'hm\.ggwave\.[a-z_]+' docs/reference.md | sort -u); do grep -qF "\"$e\"" hivemind_ggwave/__init__.py || exit 1; done
 see: index.md
 -->
 
-This page lists the classes of `hivemind_ggwave`, their parameters, the configuration keys, the events and the errors.
+This page lists the two pairing classes, `GGWaveMaster` and `GGWaveSlave`, with their parameters, the configuration keys, the events and the errors.
 
 ## GGWaveMaster
 
