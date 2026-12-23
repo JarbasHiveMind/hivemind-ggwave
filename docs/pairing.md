@@ -43,7 +43,7 @@ The script does these steps:
 
 1. It makes a random password, unless you give `pswd`.
 2. It waits 5 seconds, plays `HMPSWD:<password>`, and repeats this until you stop it. With `ggwave-cli`, each play holds the loop for 5 more seconds.
-3. When it hears `HMKEY:<key>`, it adds a client with that key and the password to the database.
+3. When it hears `HMKEY:<key>`, it adds a client with that key and the password to the database. When a client with that key exists, it replaces the name and the password of that client and removes its administrator powers. The client keeps its message types.
 4. It plays `HMHOST:<address>`. The address is the local IP address of the server, unless you give `host`.
 
 Stop the script with Ctrl+C when the satellite is paired. The script accepts keys while it runs.
@@ -69,7 +69,7 @@ uv pip install --prerelease=allow "HiveMind-voice-sat[linux]>=2.3.2a1" "hivemind
 hivemind-voice-sat
 ```
 
-It waits for the password when you give no `--password` and its identity file holds none. After the pairing it connects to the server. The [voice satellite page](https://jarbashivemind.github.io/HiveMind-community-docs/satellites/voice-sat/) shows the wake word and audio plugins.
+It waits for the password when you give no `--password` and its identity file holds none. After the pairing it connects to the server, unless it has an identity file of its own, `~/.config/hivemind/voice-sat/_identity.json`. The satellite then reads that file and not the paired credentials, and stops with `RuntimeError`. Move that file away before you pair. The [voice satellite page](https://jarbashivemind.github.io/HiveMind-community-docs/satellites/voice-sat/) shows the wake word and audio plugins.
 
 ### Your own program
 
@@ -93,7 +93,7 @@ A client that uses `NodeIdentity(app_name="...")` reads the shared file only whi
 
 ## Grant access
 
-A client can send no message until you grant message types to it, because hivemind-core denies by default. When the server script adds the client, it logs this warning with the id of the client:
+A client can send no message until you grant message types to it, because hivemind-core denies by default. When the server script adds a client that has no message types, it logs this warning with the id of the client:
 
 ```text
 client <id> may send no message. Grant access with: hivemind-core allow-msg ovos.utterance.handle recognizer_loop:utterance <id>
