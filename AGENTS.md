@@ -26,10 +26,8 @@ browser pairing tool at jarbashivemind.github.io/hivemind-ggwave.
 ## Layout / build / test
 
 - Package module: `hivemind_ggwave/` (currently `__init__.py` + `version.py`
-  — all logic lives in `__init__.py`). There is no test directory in this repo
-  today; if you add tests, create `tests/` and add a `pytest` job to
-  `.github/workflows/build_tests.yml` — do not silently rely on manual
-  verification only.
+  — all logic lives in `__init__.py`). Tests are in `tests/`, and
+  `.github/workflows/build_tests.yml` runs them.
 - Set up a throwaway environment inside your clone; never touch a shared venv:
   `python3 -m venv .venv && VIRTUAL_ENV=$PWD/.venv uv pip install -e ".[test]" --prerelease=allow`
 - The `ggwave` audio codec and a working audio stack (mic + speaker) are

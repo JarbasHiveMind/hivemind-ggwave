@@ -8,11 +8,13 @@ from threading import Thread
 import pexpect
 import requests
 from hivemind_bus_client.identity import NodeIdentity
+from json_database import JsonConfigXDG
 from ovos_utils.file_utils import get_temp_path
 from ovos_utils.log import LOG
 from ovos_utils.messagebus import FakeBus, Message
 from ovos_utils.network_utils import get_ip
 from ovos_utils.sound import play_audio
+from ovos_utils.xdg_utils import xdg_config_home
 
 
 class GGWave(Thread):
@@ -250,7 +252,11 @@ class GGWaveSlave:
             LOG.info(f"ggwave host received: {payload}")
             self.bus.emit(Message("hm.ggwave.host_received"))
             if host and self.pswd and self.key:
-                identity = NodeIdentity()
+                # pairing provisions the device, so it names the shared file:
+                # NodeIdentity() does not create it
+                identity = NodeIdentity(identity_file=JsonConfigXDG(
+                    "_identity", subfolder="hivemind",
+                    xdg_folder=str(xdg_config_home())))
                 identity.password = self.pswd
                 identity.access_key = self.key
                 if not host.startswith("ws://") and not host.startswith("wss://"):
