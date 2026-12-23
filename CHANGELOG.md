@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.0.5a1](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.5a1) (2026-12-23)
+
+[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/0.0.4a1...0.0.5a1)
+
+**Closed issues:**
+
+- Pairing fails: add\_client passes crypto\_key, which hivemind-core does not accept [\#18](https://github.com/JarbasHiveMind/hivemind-ggwave/issues/18)
+
+**Merged pull requests:**
+
+- fix: the pairing master registers the satellite [\#24](https://github.com/JarbasHiveMind/hivemind-ggwave/pull/24) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.4a1](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.4a1) (2026-12-23)
 
 [Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/0.0.3a3...0.0.4a1)
