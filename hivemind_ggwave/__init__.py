@@ -1,8 +1,8 @@
 import os
 import time
 import wave
-from distutils.spawn import find_executable
 from os.path import isfile, expanduser
+from shutil import which
 from threading import Thread
 
 import pexpect
@@ -28,10 +28,10 @@ class GGWave(Thread):
         self.config = config or {}
         self.debug = debug
         self.rx = self.config.get("ggwave-rx") or \
-                  find_executable("ggwave-rx") or \
+                  which("ggwave-rx") or \
                   expanduser("~/.local/bin/ggwave-rx")
         self.tx = self.config.get("ggwave-cli") or \
-                  find_executable("ggwave-cli") or \
+                  which("ggwave-cli") or \
                   expanduser("~/.local/bin/ggwave-cli")
         if not isfile(self.rx):
             raise ValueError(f"ggwave-rx not found in {self.rx}, "
