@@ -2,11 +2,12 @@
 import traceback
 from unittest.mock import patch
 
+import pexpect
 import pytest
 import requests
 
 import hivemind_ggwave
-from hivemind_ggwave import GGWave
+from hivemind_ggwave import GGWave, GGWaveSlave
 
 PASSWORD = "s3cret-pairing-password"
 
@@ -59,3 +60,20 @@ def test_a_failed_web_request_keeps_the_password_out_of_the_error(web, no_ggwave
         GGWave({**no_ggwave_cli, "remote": True}).emit(f"HMPSWD:{PASSWORD}")
 
     assert PASSWORD not in "".join(traceback.format_exception(error.value))
+
+
+def test_the_satellite_does_not_log_what_it_hears(web, no_ggwave_cli):
+    _, log = web
+    slave = GGWaveSlave(key="paired-key", config={**no_ggwave_cli, "remote": True})
+    slave.ggwave.debug = True
+    heard = [f"Received sound data successfully: '{text}'\r\n".encode()
+             for text in (f"HMPSWD:{PASSWORD}", f"hmpswd:{PASSWORD}")]
+
+    with patch.object(hivemind_ggwave.pexpect, "spawn") as spawn, \
+            patch.object(slave.ggwave, "emit"):
+        spawn.return_value.readline.side_effect = heard + [pexpect.exceptions.EOF("")]
+        slave.ggwave.run()
+
+    assert slave.pswd == PASSWORD
+    assert "password received" in str(log.info.call_args_list)
+    assert PASSWORD not in str(log.mock_calls)

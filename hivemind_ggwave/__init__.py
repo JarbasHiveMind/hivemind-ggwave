@@ -72,11 +72,11 @@ class GGWave(Thread):
                         if payload.startswith(opcode):
                             p = payload.split(opcode, 1)[-1]
                             if self.debug:
-                                LOG.debug(f"OPCODE: {opcode} PAYLOAD: {p}")
+                                LOG.debug(f"OPCODE: {opcode}")
                             handler(p)
                             break
                     else:
-                       LOG.error(f"invalid ggwave payload: {payload}")
+                       LOG.error("invalid ggwave payload")
             except pexpect.exceptions.EOF:
                 # exited
                 LOG.debug("Exited ggwave-rx process")
@@ -251,9 +251,8 @@ class GGWaveSlave:
         LOG.info("ggwave deactivated")
 
     def handle_pswd(self, payload):
-        LOG.info(f"ggwave password received: {payload}")
+        LOG.info("ggwave password received")
         if self.ggwave.running:
-            #LOG.info(f"ggwave password received: {payload}")
             self.pswd = payload
             self.bus.emit(Message("hm.ggwave.pswd_received"))
             self.ggwave.emit(f"HMKEY:{self.key}")
