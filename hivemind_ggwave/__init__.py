@@ -1,18 +1,25 @@
 import os
 import time
 import wave
-from distutils.spawn import find_executable
+from http.client import HTTPException
 from os.path import isfile, expanduser
+from shutil import which
+from tempfile import TemporaryDirectory
 from threading import Thread
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
 import pexpect
-import requests
 from hivemind_bus_client.identity import NodeIdentity
-from ovos_utils.file_utils import get_temp_path
+from json_database import JsonConfigXDG
 from ovos_utils.log import LOG
 from ovos_utils.messagebus import FakeBus, Message
 from ovos_utils.network_utils import get_ip
 from ovos_utils.sound import play_audio
+from ovos_utils.xdg_utils import xdg_config_home
+
+
+REMOTE_URL = "https://ggwave-to-file.ggerganov.com/"
 
 
 class GGWave(Thread):
@@ -28,10 +35,10 @@ class GGWave(Thread):
         self.config = config or {}
         self.debug = debug
         self.rx = self.config.get("ggwave-rx") or \
-                  find_executable("ggwave-rx") or \
+                  which("ggwave-rx") or \
                   expanduser("~/.local/bin/ggwave-rx")
         self.tx = self.config.get("ggwave-cli") or \
-                  find_executable("ggwave-cli") or \
+                  which("ggwave-cli") or \
                   expanduser("~/.local/bin/ggwave-cli")
         if not isfile(self.rx):
             raise ValueError(f"ggwave-rx not found in {self.rx}, "
@@ -41,9 +48,12 @@ class GGWave(Thread):
 
         self.running = False
         self.remote = self.config.get("remote", False)
-        if not isfile(self.tx):
-            LOG.warning("ggwave-cli not found, forcing remote usage")
-            self.remote = True
+        if self.remote:
+            LOG.warning("remote is set: the pairing password leaves the local "
+                        f"network, as a URL parameter to {REMOTE_URL}")
+        elif not isfile(self.tx):
+            raise ValueError(f"ggwave-cli not found in {self.tx}, please install "
+                             "it from https://github.com/ggerganov/ggwave")
 
     def stop(self):
         self.running = False
@@ -64,11 +74,11 @@ class GGWave(Thread):
                         if payload.startswith(opcode):
                             p = payload.split(opcode, 1)[-1]
                             if self.debug:
-                                LOG.debug(f"OPCODE: {opcode} PAYLOAD: {p}")
+                                LOG.debug(f"OPCODE: {opcode}")
                             handler(p)
                             break
                     else:
-                       LOG.error(f"invalid ggwave payload: {payload}")
+                       LOG.error("invalid ggwave payload")
             except pexpect.exceptions.EOF:
                 # exited
                 LOG.debug("Exited ggwave-rx process")
@@ -91,17 +101,22 @@ class GGWave(Thread):
 
     def emit(self, payload):
         if self.remote:
-            tmp = get_temp_path("ggwave")
-            wav = self.encode2wave(payload,
-                                   f'{tmp}/{payload.replace(":", "_").replace("/", "_")}.wav')
-            play_audio(wav).wait()
+            # the payload has the password: keep it out of the file name
+            with TemporaryDirectory() as tmp:
+                wav = self.encode2wave(payload, f"{tmp}/ggwave.wav")
+                play_audio(wav).wait()
         else:
-            p = pexpect.spawn(f"{self.tx}")
-            p.expect("Enter text:")
-            p.sendline(payload + "\n")
-            p.expect("Enter text:")
-            time.sleep(5)
-            p.close(True)
+            try:
+                p = pexpect.spawn(f"{self.tx}")
+                p.expect("Enter text:")
+                p.sendline(payload + "\n")
+                p.expect("Enter text:")
+                time.sleep(5)
+                p.close(True)
+            except pexpect.ExceptionPexpect as e:
+                # the text of the error has the terminal echo of the payload
+                raise ChildProcessError(f"{self.tx} failed: "
+                                        f"{type(e).__name__}") from None
 
     def encode2wave(self, message: str,
                     wav_path: str,
@@ -110,7 +125,6 @@ class GGWave(Thread):
                     volume: int = 50,
                     payloadLength: int = -1,
                     useDSS: int = 0):
-        url = 'https://ggwave-to-file.ggerganov.com/'
         params = {
             'm': message,  # message to encode
             'p': protocolId,  # transmission protocol to use
@@ -120,15 +134,22 @@ class GGWave(Thread):
             'd': useDSS,  # if positive - use DSS
         }
 
-        response = requests.get(url, params=params)
-        if response == '' or b'Usage: ggwave-to-file' in response.content:
+        # the service takes the text in the URL only; urllib does not log URLs
+        try:
+            with urlopen(f"{REMOTE_URL}?{urlencode(params)}") as response:
+                audio = response.read()
+        except (OSError, HTTPException) as e:
+            # the error can hold the URL, and so the password
+            raise ConnectionError(f"request to {REMOTE_URL} failed: "
+                                  f"{type(e).__name__}") from None
+        if b'Usage: ggwave-to-file' in audio:
             raise SyntaxError('Request failed')
 
         with wave.open(wav_path, 'wb') as f:
             f.setnchannels(1)
             f.setframerate(sampleRate)
             f.setsampwidth(2)
-            f.writeframes(response.content)
+            f.writeframes(audio)
         return wav_path
 
 
@@ -162,17 +183,20 @@ class GGWaveMaster(Thread):
 
         from hivemind_core.database import ClientDatabase
 
-        key = os.urandom(8).hex()
-
         with ClientDatabase() as db:
             name = f"HiveMind-Node-{db.total_clients()}"
-            db.add_client(name, access_key, crypto_key=key, password=self.pswd)
+            db.add_client(name, access_key, password=self.pswd)
 
             # verify
             user = db.get_client_by_api_key(access_key)
-            node_id = db.get_item_id(user)
+            node_id = user.client_id
 
             LOG.info(f"Credentials added to database! {access_key}")
+            if not user.allowed_types:
+                LOG.warning(
+                    f"client {node_id} may send no message. Grant access with: "
+                    "hivemind-core allow-msg ovos.utterance.handle "
+                    f"recognizer_loop:utterance {node_id}")
 
         self.bus.emit(Message("hm.ggwave.client_registered",
                               {"key": access_key,
@@ -236,9 +260,8 @@ class GGWaveSlave:
         LOG.info("ggwave deactivated")
 
     def handle_pswd(self, payload):
-        LOG.info(f"ggwave password received: {payload}")
+        LOG.info("ggwave password received")
         if self.ggwave.running:
-            #LOG.info(f"ggwave password received: {payload}")
             self.pswd = payload
             self.bus.emit(Message("hm.ggwave.pswd_received"))
             self.ggwave.emit(f"HMKEY:{self.key}")
@@ -250,7 +273,11 @@ class GGWaveSlave:
             LOG.info(f"ggwave host received: {payload}")
             self.bus.emit(Message("hm.ggwave.host_received"))
             if host and self.pswd and self.key:
-                identity = NodeIdentity()
+                # pairing provisions the device, so it names the shared file:
+                # NodeIdentity() does not create it
+                identity = NodeIdentity(identity_file=JsonConfigXDG(
+                    "_identity", subfolder="hivemind",
+                    xdg_folder=str(xdg_config_home())))
                 identity.password = self.pswd
                 identity.access_key = self.key
                 if not host.startswith("ws://") and not host.startswith("wss://"):

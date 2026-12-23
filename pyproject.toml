@@ -8,15 +8,21 @@ description = "data over sound for hivemind"
 readme = "README.md"
 authors = [{ name = "jarbasAI", email = "jarbasai@mailfence.com" }]
 license = "Apache-2.0"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = ["hivemind", "ggwave", "data-over-sound", "pairing"]
-dynamic = ["version", "dependencies"]
+dynamic = ["version"]
+dependencies = [
+    "pexpect",
+    "hivemind_bus_client",
+    "json_database",
+    "ovos-utils",
+]
 
 [project.urls]
 Homepage = "https://github.com/JarbasHiveMind/hivemind-ggwave"
 
 [project.optional-dependencies]
-test = ["pytest"]
+test = ["pytest", "hivemind-core>=4.13.18a1"]
 
 [tool.setuptools]
 packages = ["hivemind_ggwave"]
@@ -24,4 +30,3 @@ include-package-data = true
 
 [tool.setuptools.dynamic]
 version = { attr = "hivemind_ggwave.version.__version__" }
-dependencies = { file = ["requirements.txt"] }
