@@ -7,22 +7,23 @@ verify: diff <(ls docs/*.md | grep -v index.md | xargs -n1 basename | sort) <(gr
 see: ../README.md
 -->
 
-Pair a satellite with a HiveMind server by sound. The package gives two classes, `GGWaveMaster` and `GGWaveSlave`. It has no command and hivemind-core does not start them: your program does.
+Pair a satellite with a HiveMind server by sound, with no password to type on the satellite. The package gives the classes `GGWaveMaster` for the server and `GGWaveSlave` for the satellite. It has no command of its own.
 
-**Pairing does not finish with hivemind-core 5.4.1a1.** The server side fails to register the client of the satellite ([issue 18](https://github.com/JarbasHiveMind/hivemind-ggwave/issues/18)).
+A pairing takes three audio messages: the password, the access key and the server address.
 
 ## Quickstart
 
 ```bash
-uv venv --python 3.12
-uv pip install --prerelease=allow hivemind-ggwave setuptools
+uv pip install --prerelease=allow "hivemind-ggwave>=0.0.7a1"
 ```
+
+Then follow [Pair a satellite](pairing.md).
 
 ## Pages
 
 | Page | What you get there |
 | :--- | :--- |
-| [Pair a satellite](pairing.md) | the server side, the satellite side and the browser page |
+| [Pair a satellite](pairing.md) | the server, the satellite, the grant and the browser page |
 | [Protocol](protocol.md) | the three messages |
-| [Security](security.md) | who hears the password, and what the pairing cannot do |
-| [Reference](reference.md) | parameters, configuration keys and bus events |
+| [Security](security.md) | who hears the password, and what the pairing does not check |
+| [Reference](reference.md) | parameters, configuration keys, bus events and errors |
