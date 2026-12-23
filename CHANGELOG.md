@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.0.4a1](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.4a1) (2026-12-23)
+
+[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/0.0.3a3...0.0.4a1)
+
+**Merged pull requests:**
+
+- fix: pairing works when no shared identity exists [\#23](https://github.com/JarbasHiveMind/hivemind-ggwave/pull/23) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.3a3](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.3a3) (2026-09-07)
 
 [Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/0.0.3a2...0.0.3a3)
