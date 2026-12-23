@@ -95,15 +95,16 @@ browser pairing tool at jarbashivemind.github.io/hivemind-ggwave.
   `identity.save()` (see `handle_host` in `hivemind_ggwave/__init__.py`).
   Never pair a device that already has a saved identity without an explicit
   re-enrollment path — pairing must not silently clobber existing credentials.
-- `silent_mode` (master does not loop-broadcast the password; the caller
-  triggers a single emission) is the production flow used by
-  `hivemind-core`. Do not change its default behavior without checking that
-  caller.
+- With `silent_mode` the master does not broadcast the password. It logs the
+  code, and the user sends it from another device. `hivemind-core` does not
+  start a `GGWaveMaster`: the user runs it in a script (see the README).
 - This library only performs the bootstrap handshake; it holds no long-lived
   credentials or open connections itself, so it is not on the ongoing
   auth/ACL hot path — but the access key and password it exchanges become the
   credentials for the encrypted session that follows, so they must never be
   logged in full or exposed in error messages.
+- The web service (`remote` in the config) gets the password and the key. Use it
+  only when the user sets `remote`. Never turn it on as a fallback.
 - The browser pairing tool (jarbashivemind.github.io/hivemind-ggwave) is a
   separate static site, not part of this package — do not assume its source
   lives in this repo.

@@ -8,12 +8,14 @@ The `GGWave` class is configured via a `config` dict:
 | --- | --- | --- |
 | `ggwave-rx` | path of `ggwave-rx` on `$PATH`, else `~/.local/bin/ggwave-rx` | Path to the `ggwave-rx` binary used to listen for incoming audio. |
 | `ggwave-cli` | path of `ggwave-cli` on `$PATH`, else `~/.local/bin/ggwave-cli` | Path to the `ggwave-cli` binary used to emit audio locally. |
-| `remote` | `False` (forced to `True` if `ggwave-cli` is not found) | When set, audio is generated via the `ggwave-to-file` web service and played back instead of using the local `ggwave-cli` binary. |
+| `remote` | `False` | When set, the `ggwave-to-file` web service makes the audio, not the local `ggwave-cli`. The pairing password and the access key leave the local network, as a URL parameter to `https://ggwave-to-file.ggerganov.com/`. |
 
 The same `config` dict is forwarded by `GGWaveMaster` and `GGWaveSlave` to the
 underlying transceiver, so these settings are shared across roles. The GGWave
 protocol id, transmit volume, and sample rate used when generating audio
 remotely are fixed in code, not configurable.
+
+Without `remote`, the start fails when `ggwave-cli` is missing.
 
 ## Master
 

@@ -3,18 +3,21 @@ import time
 import wave
 from os.path import isfile, expanduser
 from shutil import which
+from tempfile import TemporaryDirectory
 from threading import Thread
 
 import pexpect
 import requests
 from hivemind_bus_client.identity import NodeIdentity
 from json_database import JsonConfigXDG
-from ovos_utils.file_utils import get_temp_path
 from ovos_utils.log import LOG
 from ovos_utils.messagebus import FakeBus, Message
 from ovos_utils.network_utils import get_ip
 from ovos_utils.sound import play_audio
 from ovos_utils.xdg_utils import xdg_config_home
+
+
+REMOTE_URL = "https://ggwave-to-file.ggerganov.com/"
 
 
 class GGWave(Thread):
@@ -43,9 +46,12 @@ class GGWave(Thread):
 
         self.running = False
         self.remote = self.config.get("remote", False)
-        if not isfile(self.tx):
-            LOG.warning("ggwave-cli not found, forcing remote usage")
-            self.remote = True
+        if self.remote:
+            LOG.warning("remote is set: the pairing password leaves the local "
+                        f"network, as a URL parameter to {REMOTE_URL}")
+        elif not isfile(self.tx):
+            raise ValueError(f"ggwave-cli not found in {self.tx}, please install "
+                             "it from https://github.com/ggerganov/ggwave")
 
     def stop(self):
         self.running = False
@@ -93,10 +99,10 @@ class GGWave(Thread):
 
     def emit(self, payload):
         if self.remote:
-            tmp = get_temp_path("ggwave")
-            wav = self.encode2wave(payload,
-                                   f'{tmp}/{payload.replace(":", "_").replace("/", "_")}.wav')
-            play_audio(wav).wait()
+            # the payload has the password: keep it out of the file name
+            with TemporaryDirectory() as tmp:
+                wav = self.encode2wave(payload, f"{tmp}/ggwave.wav")
+                play_audio(wav).wait()
         else:
             p = pexpect.spawn(f"{self.tx}")
             p.expect("Enter text:")
@@ -112,7 +118,6 @@ class GGWave(Thread):
                     volume: int = 50,
                     payloadLength: int = -1,
                     useDSS: int = 0):
-        url = 'https://ggwave-to-file.ggerganov.com/'
         params = {
             'm': message,  # message to encode
             'p': protocolId,  # transmission protocol to use
@@ -122,7 +127,12 @@ class GGWave(Thread):
             'd': useDSS,  # if positive - use DSS
         }
 
-        response = requests.get(url, params=params)
+        try:
+            response = requests.get(REMOTE_URL, params=params)
+        except requests.RequestException as e:
+            # the text of the error has the URL, and so the password
+            raise ConnectionError(f"request to {REMOTE_URL} failed: "
+                                  f"{type(e).__name__}") from None
         if response == '' or b'Usage: ggwave-to-file' in response.content:
             raise SyntaxError('Request failed')
 

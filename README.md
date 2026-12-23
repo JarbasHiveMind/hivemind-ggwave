@@ -67,7 +67,13 @@ pip install -e .
 ```
 
 The library runs the `ggwave-rx` and `ggwave-cli` programs of
-[GGWave](https://github.com/ggerganov/ggwave) for audio input and output. See [`docs/microphone.md`](docs/microphone.md) for audio capture details.
+[GGWave](https://github.com/ggerganov/ggwave) for audio input and output. Build them from that repository and put them on the
+`PATH`. The start fails when one of them is missing. See [`docs/microphone.md`](docs/microphone.md) for audio capture details.
+
+A `config` with `"remote": True` makes the audio with the public web service
+`https://ggwave-to-file.ggerganov.com/` instead of `ggwave-cli`. The pairing
+password and the access key then leave your local network, as a URL parameter.
+The library does not use the service unless you set this.
 
 ## Quickstart
 
