@@ -46,7 +46,7 @@ Hub (GGWaveMaster)               Satellite (GGWaveSlave)
 
 ## Prerequisites
 
-- Python 3.10+
+- Python 3.11+
 - The `ggwave` audio codec (see [Installation](#installation)).
 - Devices within audible range of each other, each with a microphone and speaker.
   The browser tool can stand in for a hub speaker, or for a satellite when pairing
