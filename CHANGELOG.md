@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.0.6a1](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.6a1) (2026-12-23)
+
+[Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/0.0.5a2...0.0.6a1)
+
+**Closed issues:**
+
+- The pairing password is sent to a public web service when ggwave-cli is missing [\#20](https://github.com/JarbasHiveMind/hivemind-ggwave/issues/20)
+
+**Merged pull requests:**
+
+- fix: use the web service only when the user sets remote [\#29](https://github.com/JarbasHiveMind/hivemind-ggwave/pull/29) ([openvoiceos-bot](https://github.com/openvoiceos-bot))
+
 ## [0.0.5a2](https://github.com/JarbasHiveMind/hivemind-ggwave/tree/0.0.5a2) (2026-12-23)
 
 [Full Changelog](https://github.com/JarbasHiveMind/hivemind-ggwave/compare/0.0.5a1...0.0.5a2)
