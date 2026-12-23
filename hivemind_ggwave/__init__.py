@@ -173,6 +173,11 @@ class GGWaveMaster(Thread):
             node_id = user.client_id
 
             LOG.info(f"Credentials added to database! {access_key}")
+            if not user.allowed_types:
+                LOG.warning(
+                    f"client {node_id} may send no message. Grant access with: "
+                    "hivemind-core allow-msg ovos.utterance.handle "
+                    f"recognizer_loop:utterance {node_id}")
 
         self.bus.emit(Message("hm.ggwave.client_registered",
                               {"key": access_key,

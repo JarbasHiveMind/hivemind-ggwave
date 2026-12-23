@@ -84,7 +84,14 @@ The smallest path is pairing one satellite to a running hub.
    decodes the password, generates an access key, sends it back over sound, and
    receives the hub address.
 
-4. **Done.** The satellite saves its `NodeIdentity` and connects to the hub.
+4. **Grant access.** The satellite saves its `NodeIdentity` and connects. A new
+   client may send no message, because hivemind-core denies by default. The
+   master logs the command that grants access, with the id of the client. Run it
+   on the server:
+
+   ```bash
+   hivemind-core allow-msg ovos.utterance.handle recognizer_loop:utterance <id>
+   ```
 
 ### Silent mode
 

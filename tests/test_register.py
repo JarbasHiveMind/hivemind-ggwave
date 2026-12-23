@@ -1,6 +1,9 @@
 """The server side of the pairing stores the satellite in hivemind-core."""
+from unittest.mock import patch
+
 from hivemind_core.database import ClientDatabase
 
+import hivemind_ggwave
 from hivemind_ggwave import GGWaveMaster
 
 KEY = "paired-access-key"
@@ -19,7 +22,8 @@ def test_pairing_registers_the_client(tmp_path, monkeypatch):
     master.ggwave.emit = sent.append
     master.ggwave.running = True
 
-    master.handle_key(KEY)
+    with patch.object(hivemind_ggwave.LOG, "warning") as warning:
+        master.handle_key(KEY)
 
     with ClientDatabase() as db:
         client = db.get_client_by_api_key(KEY)
@@ -27,3 +31,14 @@ def test_pairing_registers_the_client(tmp_path, monkeypatch):
     assert registered[0].data["id"] == client.client_id
     assert registered[0].data["name"] == client.name
     assert sent == ["HMHOST:192.0.2.7"]
+    # a new client may send nothing, so the operator gets the command
+    assert warning.call_args.args[0].endswith(
+        "hivemind-core allow-msg ovos.utterance.handle "
+        f"recognizer_loop:utterance {client.client_id}")
+
+    with ClientDatabase() as db:
+        client.allowed_types = ["recognizer_loop:utterance"]
+        db.update_item(client)
+    with patch.object(hivemind_ggwave.LOG, "warning") as warning:
+        master.handle_key(KEY)
+    assert not warning.called

@@ -13,9 +13,18 @@ Runs on the `hivemind-core` device. Listens for `HMKEY:` and drives the pairing:
 - On `HMKEY:<key>`, registers the satellite as a client and emits `HMHOST:<ip>`
   so the satellite learns where to connect.
 
-Registration itself is delegated to the caller via a callback: the master hands
-back the new access key and password, and the caller persists the client in
-`hivemind-core`.
+The master stores the client in the database of `hivemind-core`, and sends
+`hm.ggwave.client_registered` on its bus.
+
+### Grant access
+
+A new client may send no message, because hivemind-core denies by default. The
+master then logs the command that grants access, with the id of the client. Run
+it on the server:
+
+```bash
+hivemind-core allow-msg ovos.utterance.handle recognizer_loop:utterance <id>
+```
 
 ### Silent mode
 
