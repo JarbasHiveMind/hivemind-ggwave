@@ -63,15 +63,12 @@ browser pairing tool at jarbashivemind.github.io/hivemind-ggwave.
 
 - **Floor pins only** (`>=X.Y.Za1`), bumped when a feature or fix is actually
   needed — with a one-line comment saying why. No upper caps unless a specific
-  released version is genuinely broken (say which and why). `requirements.txt`
-  currently has no version pins at all — that is a gap, not a model to copy;
-  add floor pins when you next touch a dependency line.
+  released version is genuinely broken (say which and why). The dependencies
+  in `pyproject.toml` have no version pins — that is a gap, not a model to copy;
+  add floor pins when you next change a dependency.
 - **No lockfiles, ever.** Target the latest alphas (`--prerelease=allow`).
 - Everything in `pyproject.toml` (deps, metadata, version). Never install from
-  git — depend on a published PyPI alpha. Note: dependencies here are declared
-  via `requirements.txt` and pulled in through `dynamic.dependencies`, not
-  inlined in `pyproject.toml` — keep that indirection, just floor-pin inside
-  `requirements.txt`.
+  git — depend on a published PyPI alpha.
 - Apache-2.0. Do not add GPL/AGPL dependencies.
 
 ## Tests
