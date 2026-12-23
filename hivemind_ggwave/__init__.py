@@ -164,17 +164,20 @@ class GGWaveMaster(Thread):
 
         from hivemind_core.database import ClientDatabase
 
-        key = os.urandom(8).hex()
-
         with ClientDatabase() as db:
             name = f"HiveMind-Node-{db.total_clients()}"
-            db.add_client(name, access_key, crypto_key=key, password=self.pswd)
+            db.add_client(name, access_key, password=self.pswd)
 
             # verify
             user = db.get_client_by_api_key(access_key)
-            node_id = db.get_item_id(user)
+            node_id = user.client_id
 
             LOG.info(f"Credentials added to database! {access_key}")
+            if not user.allowed_types:
+                LOG.warning(
+                    f"client {node_id} may send no message. Grant access with: "
+                    "hivemind-core allow-msg ovos.utterance.handle "
+                    f"recognizer_loop:utterance {node_id}")
 
         self.bus.emit(Message("hm.ggwave.client_registered",
                               {"key": access_key,
