@@ -13,7 +13,6 @@ keywords = ["hivemind", "ggwave", "data-over-sound", "pairing"]
 dynamic = ["version"]
 dependencies = [
     "pexpect",
-    "requests",
     "hivemind_bus_client",
     "json_database",
     "ovos-utils",
