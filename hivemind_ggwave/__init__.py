@@ -1,13 +1,15 @@
 import os
 import time
 import wave
+from http.client import HTTPException
 from os.path import isfile, expanduser
 from shutil import which
 from tempfile import TemporaryDirectory
 from threading import Thread
+from urllib.parse import urlencode
+from urllib.request import urlopen
 
 import pexpect
-import requests
 from hivemind_bus_client.identity import NodeIdentity
 from json_database import JsonConfigXDG
 from ovos_utils.log import LOG
@@ -104,12 +106,17 @@ class GGWave(Thread):
                 wav = self.encode2wave(payload, f"{tmp}/ggwave.wav")
                 play_audio(wav).wait()
         else:
-            p = pexpect.spawn(f"{self.tx}")
-            p.expect("Enter text:")
-            p.sendline(payload + "\n")
-            p.expect("Enter text:")
-            time.sleep(5)
-            p.close(True)
+            try:
+                p = pexpect.spawn(f"{self.tx}")
+                p.expect("Enter text:")
+                p.sendline(payload + "\n")
+                p.expect("Enter text:")
+                time.sleep(5)
+                p.close(True)
+            except pexpect.ExceptionPexpect as e:
+                # the text of the error has the terminal echo of the payload
+                raise ChildProcessError(f"{self.tx} failed: "
+                                        f"{type(e).__name__}") from None
 
     def encode2wave(self, message: str,
                     wav_path: str,
@@ -127,20 +134,22 @@ class GGWave(Thread):
             'd': useDSS,  # if positive - use DSS
         }
 
+        # the service takes the text in the URL only; urllib does not log URLs
         try:
-            response = requests.get(REMOTE_URL, params=params)
-        except requests.RequestException as e:
-            # the text of the error has the URL, and so the password
+            with urlopen(f"{REMOTE_URL}?{urlencode(params)}") as response:
+                audio = response.read()
+        except (OSError, HTTPException) as e:
+            # the error can hold the URL, and so the password
             raise ConnectionError(f"request to {REMOTE_URL} failed: "
                                   f"{type(e).__name__}") from None
-        if response == '' or b'Usage: ggwave-to-file' in response.content:
+        if b'Usage: ggwave-to-file' in audio:
             raise SyntaxError('Request failed')
 
         with wave.open(wav_path, 'wb') as f:
             f.setnchannels(1)
             f.setframerate(sampleRate)
             f.setsampwidth(2)
-            f.writeframes(response.content)
+            f.writeframes(audio)
         return wav_path
 
 
