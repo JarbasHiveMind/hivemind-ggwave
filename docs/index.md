@@ -1,28 +1,29 @@
-# HiveMind GGWave
+# hivemind-ggwave documentation
+<!-- agent-hint
+covers: the reading order of the docs and one line for each page
+source: docs/
+generated: no
+verify: diff <(ls docs/*.md | grep -v index.md | xargs -n1 basename | sort) <(grep -o '([a-z0-9-]*\.md)' docs/index.md | tr -d '()' | sort -u)
+see: ../README.md
+-->
 
-Zero-configuration satellite enrollment for HiveMind via data-over-sound. Devices
-pair by playing and listening to GGWave audio tones — an "audio QR code" — so a
-fresh satellite can join a hub without typed credentials or a hub address.
+Pair a satellite with a HiveMind server by sound, with no password to type on the satellite. The package gives the classes `GGWaveMaster` for the server and `GGWaveSlave` for the satellite. It has no command of its own.
 
-- [Pairing protocol](protocol.md)
-- [Master and slave](master_slave.md)
-- [Configuration](configuration.md)
-- [Microphone / audio](microphone.md)
+A pairing takes three audio messages: the password, the access key and the server address.
 
-## Where it sits
+## Quickstart
 
-HiveMind GGWave is the enrollment bootstrap for the
-[HiveMind](https://github.com/JarbasHiveMind/HiveMind-core) mesh. It carries only
-the first-contact exchange (password → access key → host); once the satellite has
-credentials and the hub address it connects over the normal encrypted HiveMind
-link and GGWave drops out.
+```bash
+uv pip install --prerelease=allow "hivemind-ggwave>=0.0.7a1"
+```
 
-The library ships **primitives** — the pairing opcodes and the `GGWaveMaster` /
-`GGWaveSlave` classes. Deciding when to start, how to present the code, and how to
-persist a registered client is the caller's responsibility (e.g. `hivemind-core`).
+Then follow [Pair a satellite](pairing.md).
 
-## Browser tool
+## Pages
 
-The page at <https://jarbashivemind.github.io/hivemind-ggwave> can emit and decode
-the same tones from any device with a speaker/microphone — useful when the hub has
-no speaker, or to pair from a phone.
+| Page | What you get there |
+| :--- | :--- |
+| [Pair a satellite](pairing.md) | the server, the satellite, the grant and the browser page |
+| [Protocol](protocol.md) | the three messages |
+| [Security](security.md) | who hears the password, and what the pairing does not check |
+| [Reference](reference.md) | parameters, configuration keys, bus events and errors |
